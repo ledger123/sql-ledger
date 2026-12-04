@@ -6402,6 +6402,10 @@ print qq|
 
 
 sub run_sql_command {
+  # 2026-12-04 incident: datasets connect as a Postgres superuser, so this
+  # screen ran attacker SQL incl. COPY ... TO PROGRAM (a server shell). Off.
+  $form->error($locale->text('Running SQL from the browser is disabled. Please contact support.'));
+
 
   $form->isblank("sql", $locale->text('SQL statement missing'));
 
